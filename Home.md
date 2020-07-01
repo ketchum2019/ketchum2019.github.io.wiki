@@ -1,1 +1,16 @@
-Welcome to the ketchum2019.github.io wiki!
+# Welcome to the ketchum2019.github.io wiki!
+## **1. ArrayList 和 Vector 的区别**
+> 1）同步性：Vector 是线程安全的，也就是说是它的方法之间是线程同步的，而 ArrayList 是线程序不安全的，它的方法之间是线程不同步的。Vector 由于使用了 synchronized 方法（线程安全），通常性能上较 ArrayList 差
+> 2）数据增长：ArrayList 与 Vector 都有一个初始的容量大小，Vector 默认增长为原来两倍，而 ArrayList 的增长策略在文档中没有明确规定 （从源代码看到的是增长为原来的 1.5 倍）
+## 2.什么是 什么是 java 序列化，如何实现 序列化，如何实现 java 序列化？或者请解释 序列化？或者请解释 Serializable 接口的作用接口的作用
+> 将一个 java 对象变成字节流的形式传出去或者从一个字节流中恢复成一个 java对象。jre 本身就提供了这种支持，我们可以调用 OutputStream 的 writeObject 方法来做，如果要让 java 帮我们做，要被传输的对象必须实现 serializable 接口。其中没有需要实现的方法， implements Serializable只是为了标注该对象是可被序列化的。
+## 3.堆和栈的区别
+>java 的内存分为两类，一类是栈内存，一类是堆内存。
+>栈内存是指程序进入一个方法时，会为这个方法单独分配一块私属存储空间， 用于存储这个方法内部的局部变量， 当这个方法结束时，分配给这个方法的栈会释放，这个栈中的变量也将随之释放。
+>堆是与栈作用不同的内存，一般用于存放不放在当前方法栈中的那些数据，例如，使用 new创建的对象都放在堆里，所以，它不会随方法的结束而消失。方法中的局部变量使用 final修饰后，放在堆中，而不是栈中
+
+
+
+待解决：
+
+1.为什么要重写hashcode和equal（）？
