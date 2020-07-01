@@ -34,5 +34,27 @@
 > ### 6.抽象类和接口中都可以包含静态成员变量，抽象类中的静态成员变量的访问类型可以任意， 但接口中定义的变量只能是 public static final 类型， 并且默认即为 public static final 类型。
 > ### 7.一个类可以实现多个接口，但只能继承一个抽象类。
 
+## 9. final, finally, finalize 的区别。 的区别。
+>### final: 用于声明属性，方法和类，分别表示属性不可变，方法不可覆盖，类不可继承。内部类要访问局部变量，局部变量必须定义成 final 类型，例如，一段代码……
+>### finally：是异常处理语句结构的一部分，是异常的统一出口,表示总是执行。
+>### finalize：是 Object 类的一个方法，在垃圾收集器执行的时候会调用被回收对象的此方法，可以覆盖此方法提供垃圾收集时的其他资源回收，例如关闭文件等。JVM 不保证此方法总被调用.
+
+## 10. Hashset和TreeSet的区别
+>### HashSet是由一个hash表来实现的，因此它的元素是无序的
+>### TreeSer是由一个树形结构来实现的，它的元素是有序的，add() remove() contains()的复杂度是O(logn)
+
+## 11. LinkedHashMap的实现原理
+>### LinkedHashMap是基于HashMap实现的，它通过继承hashmap中的entry并添加两个属性Entry，before， after和header结合起来组成一个双向链表来实现插入顺序和访问顺序的排序。LinkedHashMap定义了排序模式AccessOder。 
+
+## 12. Iterator和ListIterator的区别是什么？
+>### Iterator可用来遍历Set和List集合，ListIterator只能用来遍历List
+>### Iterator只能是前向遍历， ListIterator可前向后向
+>### ListIterator实现了Iterator接口，并包含其他功能，如：增加元素，替换元素，获取前一个和后一个元素的索引
+
+## 13. stop(), suspend()为何不推荐使用？
+>### 反对使用stop()是因为它不安全。它会解除有现成获取的所有锁定，而且如果对象处于一种不连贯的状态，那么其他线程在那种状态检查和修改它们，很难监察处真正的问题
+>### suspend()方法容易发生死锁。调用suspend（）的时候，目标线程会停下来，但却仍然持有之前获得的锁定。此时其他任何线程都不能访问锁定的资源。对于任何线程
+
+
 ## 待解决：
 ### 1. 为什么要重写hashcode和equal（）？
