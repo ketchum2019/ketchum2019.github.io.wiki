@@ -1,4 +1,5 @@
 # 剑指offer题解
+
 ## 68. 最低公共祖先
 
 ```java
@@ -106,7 +107,7 @@ public int Sum_Solution(int n) {
 
 >  题目：0,1,···,n-1这n个数字排成一个圆圈，从数字0开始，每次从这个圆圈里删除第m个数字。求出这个圆圈里剩下的最后一个数字。
 
-```
+```java
 //环形链表模拟圆圈
 import java.util.LinkedList;
 
@@ -129,7 +130,7 @@ public class Solution {
 }
 ```
 
-```
+```java
 //递推公式：f(n,m) = [f(n-1,m)+m]%n，n>1
 public class Solution {
     public int LastRemaining_Solution(int n, int m) {
@@ -151,7 +152,7 @@ public class Solution {
 >
 > https://www.nowcoder.com/practice/762836f4d43d43ca9deb273b3de8e1f4
 
-```
+```java
 import java.util.Arrays;
 
 public class Solution {
@@ -195,7 +196,7 @@ public class Solution {
 >
 > 给定一个数组和滑动窗口的大小，找出所有滑动窗口里数值的最大值。例如，如果输入数组{2,3,4,2,6,2,5,1}及滑动窗口的大小3，那么一共存在6个滑动窗口，他们的最大值分别为{4,4,6,6,6,5}； 针对数组{2,3,4,2,6,2,5,1}的滑动窗口有以下6个： {[2,3,4],2,6,2,5,1}， {2,[3,4,2],6,2,5,1}， {2,3,[4,2,6],2,5,1}， {2,3,4,[2,6,2],5,1}， {2,3,4,2,[6,2,5],1}， {2,3,4,2,6,[2,5,1]}。
 
-```
+```java
 import java.util.ArrayList;
 import java.util.LinkedList;
 
@@ -234,7 +235,7 @@ public class Solution {
 >
 > 输入一个英文句子，翻转句子中单词的顺序，但单词内字符的顺序不变。为简单起见，标点符号和普通字母一样处理。例如输入字符串"I am a student."，则输出"student. a am I"
 
-```
+```java
 public class Solution {
     public String ReverseSentence(String str) {
         if(str ==null ||str.length() ==0) return str;
@@ -254,7 +255,7 @@ public class Solution {
 }
 ```
 
-```
+```java
 //解法二
 public class Solution {
     public String ReverseSentence(String str) {
@@ -298,7 +299,7 @@ public class Solution {
 >
 > 字符串的左旋转操作是把字符串前面的若干个字符转移到字符串的尾部。请定义一个函数实现字符串左旋转操作的功能。比如，输入字符串"abcdefg"和数字2，该函数将返回左旋转两位得到的结果"cdefgab"。
 
-```
+```java
 public class Solution {
     public String LeftRotateString(String str, int n) {
         if (str == null || str.length() == 0 || n < 1 || n >= str.length()) {
@@ -342,7 +343,7 @@ public class Solution {
 
 diff &= -diff 得到出 diff 最右侧不为 0 的位，也就是不存在重复的两个元素在位级表示上最右侧不同的那一位，利用这一位就可以将两个元素区分开来。
 
-```
+```java
 public void FindNumsAppearOnce(int[] nums, int num1[], int num2[]) {
     int diff = 0;
     for (int num : nums)
@@ -363,7 +364,7 @@ public void FindNumsAppearOnce(int[] nums, int num1[], int num2[]) {
 >
 > 输入一棵二叉树，求该树的深度。从根结点到叶结点依次经过的结点（含根、叶结点）形成树的一条路径，最长路径的长度为树的深度。
 
-```
+```java
 public class Solution {
     public int TreeDepth(TreeNode root) {
         if (root == null) {
@@ -378,7 +379,7 @@ public class Solution {
 >
 > 输入一棵二叉树，判断该二叉树是否是平衡二叉树。如果某二叉树中任意节点的左、右子树的深度相差不超过1，那么它就是一棵平衡二叉树。
 
-```
+```java
 public class Solution {
     private int mDepth;
     
@@ -414,7 +415,7 @@ public class Solution {
 
 中序遍历可以找出二叉搜索树的第k大节点
 
-```
+```java
 private TreeNode ret;
 private int cnt = 0;
 
@@ -440,7 +441,7 @@ private void inOrder(TreeNode root, int k) {
 >
 > 统计一个数字在排序数组中出现的次数。例如，输入排序数组{1, 2, 3, 3, 3, 3, 4, 5}和数字3，由于3在这个数组中出现了4次，因此输出4。
 
-```
+```java
 public int GetNumberOfK(int[] nums, int K) {
     int first = binarySearch(nums, K);
     int last = binarySearch(nums, K + 1);
@@ -466,7 +467,7 @@ private int binarySearch(int[] nums, int K) {
 >
 > 解题思路：二分查找：找到第一个元素和下标不等的数字
 
-```
+```java
 public int getMissingNumber(int[] numbers) {
     if (numbers == null || numbers.length == 0) {
         return -1;
@@ -494,7 +495,7 @@ public int getMissingNumber(int[] numbers) {
 
 ## 52. 两个链表的第一个公共节点
 
-```
+```java
 public class Solution {
     public ListNode FindFirstCommonNode(ListNode pHead1, ListNode pHead2) {
         if (pHead1 == null || pHead2 == null) {
